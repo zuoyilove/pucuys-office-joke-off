@@ -42,6 +42,11 @@ def main() -> int:
     assert "\n" not in ENTRY, "must be one line"
     assert "#" not in ENTRY and "[" not in ENTRY, "no hashtag or stage direction"
     assert "HR" in ENTRY and "Wi-Fi password" in ENTRY, "setup and payoff present"
+    # Exactly one sentence: a single terminal full stop, no earlier
+    # sentence break, no trailing space that would smuggle a second
+    # sentence or a blank line past the gate.
+    assert ENTRY.endswith(".") and ENTRY.count(".") == 1, "must be exactly one sentence"
+    assert ENTRY == ENTRY.strip(), "no leading or trailing whitespace"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
